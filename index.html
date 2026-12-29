@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#18243a">
+<title>CAMPUS DAYS — Thara Nakhon University</title>
+<style>
+:root{--bg:#101827;--panel:#1a2940;--panel2:#22344e;--ink:#f4f5f8;--muted:#aab7c9;--gold:#f2c879;--blue:#83b8ee;--green:#8fd4b0;--line:#34465f}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(160deg,#18243a,#101827 55%);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif;min-height:100vh}
+button,input{font:inherit} button{cursor:pointer}
+.app{max-width:980px;margin:auto;padding:16px 14px 32px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 14px}
+.brand{font-size:clamp(20px,4vw,28px);font-weight:850;letter-spacing:1.5px}.brand span{color:var(--gold)}
+.sub{font-size:12px;color:var(--muted);margin-top:2px}
+.pill{border:1px solid var(--line);background:#17263b;border-radius:999px;padding:7px 11px;color:var(--gold);font-size:12px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:1.45fr .85fr;gap:14px}
+.panel{background:rgba(26,41,64,.94);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 12px 32px #0002}
+.scene-art{height:clamp(180px,32vw,290px);position:relative;overflow:hidden;background:linear-gradient(180deg,#7eabc8 0%,#e6cba5 70%,#687e68 71%,#344b42 100%)}
+.scene-art:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#263a50aa,transparent 55%),radial-gradient(ellipse at 75% 20%,#fff7 0 7%,transparent 8%)}
+.sun{position:absolute;width:70px;height:70px;border-radius:50%;background:#ffe2a3;right:14%;top:14%;box-shadow:0 0 45px #ffe2a377}
+.building{position:absolute;bottom:28%;left:13%;width:66%;height:35%;background:#e7dfd0;border:5px solid #aab6bd;box-shadow:10px 8px 0 #42586b}
+.building:before{content:"";position:absolute;left:0;right:0;top:25%;height:8px;background:#9babb5}
+.building:after{content:"";position:absolute;inset:40% 8% 0;background:repeating-linear-gradient(90deg,#55718a 0 11%,transparent 11% 17%)}
+.ground{position:absolute;bottom:0;height:29%;width:100%;background:linear-gradient(10deg,#2f5547,#77936a)}
+.tree{position:absolute;bottom:22%;right:7%;width:52px;height:110px;background:#5b4939;clip-path:polygon(43% 100%,55% 100%,55% 45%,100% 30%,72% 0,25% 0,0 30%,45% 45%)}
+.scene-label{position:absolute;left:15px;bottom:13px;background:#132238d9;border:1px solid #ffffff35;padding:7px 11px;border-radius:10px;font-size:12px}
+.story{padding:17px}.chapter{color:var(--gold);font-size:11px;letter-spacing:1.2px;font-weight:800}.story h1{font-size:22px;margin:5px 0 10px}.story p{line-height:1.8;color:#e1e7ef;margin:8px 0 12px}
+.choices{display:grid;gap:8px;margin-top:14px}.choice{width:100%;text-align:left;background:#263a55;color:var(--ink);border:1px solid #415773;border-radius:12px;padding:12px 13px;transition:.15s}.choice:hover{border-color:var(--gold);background:#304765}.choice:disabled{opacity:.5;cursor:not-allowed}
+.side{padding:15px}.side h2{font-size:16px;margin:0 0 12px}.datebox{display:flex;justify-content:space-between;align-items:center;background:#142238;border-radius:12px;padding:10px;margin-bottom:13px;font-size:13px}.datebox strong{color:var(--gold)}
+.stat{margin:11px 0}.stat-head{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;color:#dbe4ef}.track{height:8px;background:#101a2a;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:var(--blue);width:50%;transition:width .25s}.money{color:var(--gold);font-weight:750}.mini{font-size:11px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.smallbtn{background:#17263b;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:12px}
+.section{margin-top:14px;padding:14px}.section h2{margin:0 0 10px;font-size:15px}.activity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.activity{background:#223650;border:1px solid #3b506b;color:var(--ink);border-radius:12px;padding:11px 8px;text-align:center;font-size:12px}.activity b{display:block;font-size:18px;margin-bottom:3px}.activity:disabled{opacity:.4}
+.notice{background:#17263b;border-left:3px solid var(--gold);padding:10px 12px;border-radius:8px;color:#dbe4ef;font-size:12px;line-height:1.6;margin-top:12px}
+.modal{position:fixed;inset:0;background:#07101dcc;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.show{display:flex}.modal-card{max-width:440px;width:100%;background:#1a2940;border:1px solid var(--line);border-radius:18px;padding:20px}.modal-card h2{margin-top:0}.modal-card input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#101b2c;color:white;margin:8px 0 14px}.primary{background:var(--gold);color:#1c2635;border:0;border-radius:10px;padding:11px 15px;font-weight:800;width:100%}
+footer{text-align:center;color:#8292a8;font-size:11px;margin-top:18px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.side{order:-1}.side .stats{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}.activity-grid{grid-template-columns:repeat(2,1fr)}.app{padding:12px 10px 24px}.story h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">CAMPUS <span>DAYS</span></div><div class="sub">เรื่องราวของเราในรั้วมหาวิทยาลัย</div></div><div class="pill">THARA NAKHON U.</div></header>
+<div class="layout">
+<main>
+<section class="panel">
+<div class="scene-art" id="art"><div class="sun"></div><div class="building"></div><div class="tree"></div><div class="ground"></div><div class="scene-label" id="place">หน้ามหาวิทยาลัย · เช้า</div></div>
+<div class="story">
+<div class="chapter" id="chapter">CHAPTER 01 · FIRST DAY</div>
+<h1 id="title">วันแรกในรั้วมหาวิทยาลัย</h1>
+<p id="storyText">เช้าวันจันทร์ คุณยืนอยู่หน้ามหาวิทยาลัยธารานคร กระเป๋าใบใหม่สะพายอยู่บนไหล่ รอบตัวเต็มไปด้วยนักศึกษาที่กำลังเดินไปยังอาคารต่าง ๆ วันนี้เป็นวันแรกของชีวิตมหาวิทยาลัย และทุกอย่างยังเป็นสิ่งที่ไม่คุ้นเคย</p>
+<div class="choices" id="choices">
+<button class="choice" data-choice="0">เดินสำรวจมหาวิทยาลัยก่อนเข้าเรียน</button>
+<button class="choice" data-choice="1">ตรงไปที่อาคารเรียน เผื่อจะได้เจอเพื่อนในคณะ</button>
+<button class="choice" data-choice="2">แวะซื้อกาแฟที่ร้านใกล้ประตูมหาวิทยาลัย</button>
+</div>
+<div class="notice" id="feedback">ทุกการเลือกจะใช้เวลาและอาจเปลี่ยนสถานะของคุณ ลองเลือกเส้นทางที่อยากใช้ชีวิตดู</div>
+</div></section>
+</main>
+<aside class="panel side">
+<h2>ข้อมูลนักศึกษา</h2>
+<div class="datebox"><span id="dayLabel">วันจันทร์ · วันที่ 1</span><strong id="timeLabel">08:00</strong></div>
+<div class="mini" id="nameLabel">นักศึกษาใหม่ · ปี 1</div>
+<div class="stats" id="stats">
+<div class="stat"><div class="stat-head"><span>พลังงาน</span><b id="energyN">90</b></div><div class="track"><div class="fill" id="energyB"></div></div></div>
+<div class="stat"><div class="stat-head"><span>ความสุข</span><b id="happyN">75</b></div><div class="track"><div class="fill" id="happyB"></div></div></div>
+<div class="stat"><div class="stat-head"><span>การเรียน</span><b id="studyN">50</b></div><div class="track"><div class="fill" id="studyB"></div></div></div>
+<div class="stat"><div class="stat-head"><span>เข้าสังคม</span><b id="socialN">35</b></div><div class="track"><div class="fill" id="socialB"></div></div></div>
+</div>
+<div class="datebox"><span>เงินในกระเป๋า</span><strong class="money" id="money">฿3,000</strong></div>
+<div class="actions"><button class="smallbtn" id="saveBtn">บันทึกเกม</button><button class="smallbtn" id="loadBtn">โหลดเกม</button><button class="smallbtn" id="resetBtn">เริ่มใหม่</button></div>
+<div class="notice" id="saveStatus">ระบบบันทึกเก็บข้อมูลไว้ในเบราว์เซอร์เครื่องนี้</div>
+</aside>
+</div>
+<section class="panel section">
+<h2>ตารางชีวิต · เลือกกิจกรรม</h2>
+<div class="mini" style="margin-bottom:10px">เลือกกิจกรรมเพื่อใช้ช่วงเวลาถัดไป กิจกรรมบางอย่างช่วยเพิ่มทักษะ แต่ใช้พลังงานหรือเงิน</div>
+<div class="activity-grid">
+<button class="activity" data-act="study"><b>📚</b>อ่านหนังสือ<small> + การเรียน</small></button>
+<button class="activity" data-act="sport"><b>⚽</b>เล่นกีฬา<small> + ความสุข</small></button>
+<button class="activity" data-act="social"><b>🧋</b>พบปะเพื่อน<small> + เข้าสังคม</small></button>
+<button class="activity" data-act="club"><b>🎸</b>เข้าชมรม<small> + เข้าสังคม</small></button>
+<button class="activity" data-act="rest"><b>🛏️</b>พักผ่อน<small> + พลังงาน</small></button>
+<button class="activity" data-act="cafe"><b>☕</b>ไปคาเฟ่<small> − เงิน · + ความสุข</small></button>
+</div>
+<div class="notice" id="activityResult">เมื่อทำกิจกรรมครบ 4 ช่วงเวลา จะขึ้นวันใหม่</div>
+</section>
+<footer>CAMPUS DAYS · Prototype 0.1 · บันทึกเกมในเบราว์เซอร์ของคุณ</footer>
+</div>
+<div class="modal show" id="nameModal"><div class="modal-card"><div class="chapter">WELCOME, FRESHMAN</div><h2>ยินดีต้อนรับสู่ธารานคร</h2><p style="color:#bdc9d8;line-height:1.7">ก่อนเริ่มต้นชีวิตมหาวิทยาลัย คุณอยากให้เราเรียกคุณว่าอะไร?</p><input id="playerName" maxlength="18" placeholder="ชื่อตัวละคร"><button class="primary" id="startBtn">เริ่มต้นชีวิตมหาวิทยาลัย</button></div></div>
+<script>
+const initial={name:"นักศึกษาใหม่",day:1,slot:0,energy:90,happy:75,study:50,social:35,money:3000,scene:0,met:false};
+let s={...initial};
+const times=["08:00","12:00","16:00","20:00"];
+const days=["วันจันทร์","วันอังคาร","วันพุธ","วันพฤหัสบดี","วันศุกร์","วันเสาร์","วันอาทิตย์"];
+const $=id=>document.getElementById(id);
+function clamp(n){return Math.max(0,Math.min(100,n))}
+function render(){
+ $("dayLabel").textContent=days[(s.day-1)%7]+" · วันที่ "+s.day;
+ $("timeLabel").textContent=times[Math.min(s.slot,3)];
+ $("nameLabel").textContent=s.name+" · นักศึกษาปี 1";
+ ["energy","happy","study","social"].forEach(k=>{$(k+"N").textContent=s[k];$(k+"B").style.width=s[k]+"%"});
+ $("money").textContent="฿"+s.money.toLocaleString("th-TH");
+}
+function change(key,n){s[key]=key==="money"?Math.max(0,s[key]+n):clamp(s[key]+n)}
+function advance(){s.slot++;if(s.slot>=4){s.slot=0;s.day++;change("energy",25);change("happy",5);$("feedback").textContent="วันใหม่เริ่มต้นแล้ว พักผ่อนให้เพียงพอและวางแผนชีวิตให้ดี";}render()}
+function setScene(title,text,opts,place="มหาวิทยาลัยธารานคร"){
+ $("title").textContent=title;$("storyText").textContent=text;$("place").textContent=place+" · "+times[s.slot];$("choices").innerHTML="";
+ opts.forEach((o,i)=>{let b=document.createElement("button");b.className="choice";b.textContent=o.label;b.onclick=()=>{o.run();};$("choices").appendChild(b)});
+}
+function opening(){
+ setScene("วันแรกในรั้วมหาวิทยาลัย","เช้าวันจันทร์ คุณยืนอยู่หน้ามหาวิทยาลัยธารานคร กระเป๋าใบใหม่สะพายอยู่บนไหล่ รอบตัวเต็มไปด้วยนักศึกษาที่กำลังเดินไปยังอาคารต่าง ๆ วันนี้เป็นวันแรกของชีวิตมหาวิทยาลัย และทุกอย่างยังเป็นสิ่งที่ไม่คุ้นเคย.",[
+ {label:"เดินสำรวจมหาวิทยาลัยก่อนเข้าเรียน",run:()=>{change("happy",5);change("energy",-8);$("feedback").textContent="คุณเริ่มคุ้นเคยกับสถานที่ต่าง ๆ ในมหาวิทยาลัย";nextScene();}},
+ {label:"ตรงไปที่อาคารเรียน เผื่อจะได้เจอเพื่อนในคณะ",run:()=>{change("social",5);change("energy",-4);s.met=true;$("feedback").textContent="คุณได้ทักทายนักศึกษาใหม่สองสามคน";nextScene();}},
+ {label:"แวะซื้อกาแฟที่ร้านใกล้ประตูมหาวิทยาลัย",run:()=>{change("money",-60);change("happy",4);$("feedback").textContent="กาแฟแก้วแรกของชีวิตมหาวิทยาลัยช่วยให้คุณสดชื่น";nextScene();}}
+ ]);
+}
+function nextScene(){
+ s.scene++;
+ if(s.scene===1){
+  setScene("เสียงทักทายจากคนแปลกหน้า","ระหว่างที่คุณกำลังเดินไปยังอาคารเรียน มีนักศึกษาคนหนึ่งหันมาถามว่า “ขอโทษนะ อาคารเรียนรวมไปทางไหนเหรอ เราเพิ่งมาวันแรกเหมือนกัน”",[
+   {label:"ยิ้มแล้วชวนเดินไปด้วยกัน",run:()=>{change("social",8);change("happy",4);s.met=true;$("feedback").textContent="คุณได้รู้จักเพื่อนใหม่เป็นครั้งแรก";finishDay();}},
+   {label:"บอกทางให้ แล้วแยกย้ายกัน",run:()=>{change("social",2);$("feedback").textContent="คุณช่วยบอกทางให้เขา ก่อนเดินต่อไป";finishDay();}},
+   {label:"ขอโทษนะ เราก็ไม่รู้เหมือนกัน",run:()=>{change("energy",2);$("feedback").textContent="คุณยังไม่กล้าคุยมากนัก แต่ไม่เป็นไร ยังมีโอกาสอีกเยอะ";finishDay();}}
+  ],"ทางเดินหน้าอาคารเรียน");
+ }else{
+  setScene("เช้าวันแรกผ่านไป","คุณเริ่มคุ้นเคยกับบรรยากาศของมหาวิทยาลัยมากขึ้น แม้ยังมีเรื่องอีกมากให้เรียนรู้ แต่ชีวิตบทใหม่ได้เริ่มต้นแล้ว",[
+   {label:"ไปโรงอาหาร หาอะไรกินและทำความรู้จักคนอื่น",run:()=>{change("money",-55);change("happy",4);change("social",4);$("feedback").textContent="มื้อแรกในมหาวิทยาลัยผ่านไปอย่างเรียบง่าย";advance();setScene("ช่วงบ่ายของวันแรก","หลังมื้อกลางวัน คุณมีเวลาว่างก่อนกิจกรรมปฐมนิเทศช่วงเย็น จะใช้เวลานี้ทำอะไรดี?",[{label:"ไปดูอาคารเรียนและหาห้องเรียนล่วงหน้า",run:()=>{change("study",3);change("energy",-5);$("feedback").textContent="คุณเริ่มวางแผนการเรียนได้ดี";advance();}}, {label:"นั่งพักและเล่นโทรศัพท์",run:()=>{change("energy",8);change("happy",2);$("feedback").textContent="คุณได้พักก่อนเริ่มกิจกรรมช่วงเย็น";advance();}}],"โรงอาหารกลาง");}},
+   {label:"กลับหอพักไปพักก่อน",run:()=>{change("energy",12);$("feedback").textContent="คุณได้พักเอาแรง";advance();}},
+   {label:"เดินไปสนามกีฬา สำรวจชมรม",run:()=>{change("social",4);change("happy",5);change("energy",-7);$("feedback").textContent="คุณเห็นบอร์ดรับสมัครชมรมกีฬาและเริ่มสนใจ";advance();}}
+  ],"ลานกิจกรรมกลาง");
+ }
+}
+function finishDay(){advance();setScene("ยินดีต้อนรับสู่ชีวิตมหาวิทยาลัย","วันนี้คุณได้เริ่มต้นทำความรู้จักกับสถานที่และผู้คนใหม่ ๆ พรุ่งนี้ยังมีเรื่องราวอีกมากรออยู่ ลองใช้ตารางกิจกรรมด้านล่างเพื่อกำหนดชีวิตของคุณ",[{label:"อ่านหนังสือสักหน่อย",run:()=>{change("study",6);change("energy",-10);$("feedback").textContent="คุณทบทวนเนื้อหาที่เรียน";advance();}},{label:"พักผ่อนให้เต็มที่",run:()=>{change("energy",15);change("happy",3);$("feedback").textContent="คุณพักผ่อนอย่างเต็มที่";advance();}}]);}
+document.querySelectorAll("[data-act]").forEach(btn=>btn.addEventListener("click",()=>{
+ const act=btn.dataset.act;let msg="";
+ if(s.slot>=4){return}
+ const map={study:()=>{change("study",9);change("energy",-13);msg="คุณใช้เวลาอ่านหนังสืออย่างตั้งใจ";},sport:()=>{change("happy",10);change("energy",-18);msg="คุณได้ออกกำลังกายและเล่นกีฬา";},social:()=>{change("social",9);change("happy",4);change("money",-50);change("energy",-10);msg="คุณใช้เวลากับเพื่อนใหม่";},club:()=>{change("social",7);change("energy",-12);msg="คุณลองเข้าร่วมกิจกรรมชมรม";},rest:()=>{change("energy",22);change("happy",3);msg="คุณพักผ่อนและฟื้นฟูพลังงาน";},cafe:()=>{if(s.money<100){msg="เงินไม่พอสำหรับไปคาเฟ่";return}change("money",-100);change("happy",8);msg="คุณนั่งพักที่คาเฟ่และดื่มเครื่องดื่มแก้วโปรด";}};
+ map[act]();$("activityResult").textContent=msg+" · ใช้เวลา "+times[s.slot];advance();render();
+}));
+$("saveBtn").onclick=()=>{localStorage.setItem("campusDaysSave",JSON.stringify(s));$("saveStatus").textContent="บันทึกเกมเรียบร้อยแล้ว ✓"};
+$("loadBtn").onclick=()=>{let v=localStorage.getItem("campusDaysSave");if(v){s={...initial,...JSON.parse(v)};render();$("saveStatus").textContent="โหลดเกมเรียบร้อยแล้ว ✓";}else $("saveStatus").textContent="ยังไม่มีข้อมูลบันทึก"};
+$("resetBtn").onclick=()=>{if(confirm("เริ่มเกมใหม่และล้างความคืบหน้าปัจจุบัน?")){s={...initial};render();opening();$("saveStatus").textContent="เริ่มเกมใหม่แล้ว"}};
+$("startBtn").onclick=()=>{let n=$("playerName").value.trim();if(n)s.name=n;$("nameModal").classList.remove("show");render();opening()};
+render();
+</script>
+</body></html>
